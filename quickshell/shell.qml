@@ -46,6 +46,14 @@ Scope {
         color: Theme.text
         text: `CPU ${SystemUsage.cpu}%  RAM ${SystemUsage.ram}%`
       }
+
+      Tray {
+        anchors {
+          right: parent.right
+          verticalCenter: parent.verticalCenter
+          rightMargin: 8
+        }
+      }
     }
   }
 }
