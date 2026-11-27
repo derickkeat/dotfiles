@@ -1,3 +1,6 @@
+// Tray menus are Qt platform menus, which need a QApplication; read only at startup
+//@ pragma UseQApplication
+
 import Quickshell
 import QtQuick
 
@@ -50,7 +53,8 @@ Scope {
       Tray {
         anchors {
           right: parent.right
-          verticalCenter: parent.verticalCenter
+          top: parent.top
+          bottom: parent.bottom
           rightMargin: 8
         }
       }
