@@ -73,6 +73,11 @@ Scope {
         }
       }
 
+      TextMetrics {
+        id: percentWidth
+        text: "100%"
+      }
+
       Row {
         id: usage
         anchors {
@@ -85,13 +90,23 @@ Scope {
         Row {
           spacing: 4
           Text { color: Theme.subtext; text: "CPU" }
-          Text { color: bar.usageColor(SystemUsage.cpu); text: `${SystemUsage.cpu}%` }
+          Text {
+            width: Math.ceil(percentWidth.advanceWidth)
+            horizontalAlignment: Text.AlignRight
+            color: bar.usageColor(SystemUsage.cpu)
+            text: `${SystemUsage.cpu}%`
+          }
         }
 
         Row {
           spacing: 4
           Text { color: Theme.subtext; text: "RAM" }
-          Text { color: bar.usageColor(SystemUsage.ram); text: `${SystemUsage.ram}%` }
+          Text {
+            width: Math.ceil(percentWidth.advanceWidth)
+            horizontalAlignment: Text.AlignRight
+            color: bar.usageColor(SystemUsage.ram)
+            text: `${SystemUsage.ram}%`
+          }
         }
       }
     }
