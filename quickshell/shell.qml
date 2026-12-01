@@ -2,6 +2,7 @@
 //@ pragma UseQApplication
 
 import Quickshell
+import Quickshell.Hyprland
 import QtQuick
 
 Scope {
@@ -9,7 +10,15 @@ Scope {
     model: Quickshell.screens
 
     PanelWindow {
+      id: bar
       required property var modelData
+      readonly property var monitor: Hyprland.monitorFor(modelData)
+
+      function usageColor(percent) {
+        if (percent >= 90) return Theme.critical
+        if (percent >= 70) return Theme.warning
+        return Theme.text
+      }
 
       screen: modelData
       color: Theme.background
@@ -24,6 +33,7 @@ Scope {
       implicitHeight: 30
 
       Workspaces {
+        id: workspaces
         anchors {
           left: parent.left
           top: parent.top
@@ -34,28 +44,54 @@ Scope {
       }
 
       Text {
+        anchors {
+          left: workspaces.right
+          right: clock.left
+          verticalCenter: parent.verticalCenter
+          leftMargin: 12
+          rightMargin: 16
+        }
+        color: Theme.subtext
+        elide: Text.ElideRight
+        text: bar.monitor?.focused ? (Hyprland.activeToplevel?.title ?? "") : ""
+      }
+
+      Text {
         id: clock
         anchors.centerIn: parent
         color: Theme.text
         text: Time.time
       }
 
-      Text {
-        anchors {
-          left: clock.right
-          verticalCenter: parent.verticalCenter
-          leftMargin: 16
-        }
-        color: Theme.text
-        text: `CPU ${SystemUsage.cpu}%  RAM ${SystemUsage.ram}%`
-      }
-
       Tray {
+        id: tray
         anchors {
-          right: parent.right
+          right: usage.left
           top: parent.top
           bottom: parent.bottom
-          rightMargin: 8
+          rightMargin: 12
+        }
+      }
+
+      Row {
+        id: usage
+        anchors {
+          right: parent.right
+          verticalCenter: parent.verticalCenter
+          rightMargin: 16 // matches Workspaces' 8px margin + 8px text padding
+        }
+        spacing: 12
+
+        Row {
+          spacing: 4
+          Text { color: Theme.subtext; text: "CPU" }
+          Text { color: bar.usageColor(SystemUsage.cpu); text: `${SystemUsage.cpu}%` }
+        }
+
+        Row {
+          spacing: 4
+          Text { color: Theme.subtext; text: "RAM" }
+          Text { color: bar.usageColor(SystemUsage.ram); text: `${SystemUsage.ram}%` }
         }
       }
     }
