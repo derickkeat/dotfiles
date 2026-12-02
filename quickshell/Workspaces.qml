@@ -30,7 +30,7 @@ Item {
         rightPadding: 8
         verticalAlignment: Text.AlignVCenter
         color: occupied ? Theme.text : Theme.muted
-        text: workspaceId
+        text: workspaceId % 10 // workspace 10 is labelled 0, like the SUPER + 0 key
 
         MouseArea {
           anchors.fill: parent
