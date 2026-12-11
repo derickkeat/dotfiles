@@ -22,6 +22,7 @@ pkgs=(
 	hyprshutdown                    # SUPER + M
 	hyprshot                        # SUPER + S and SUPER + SHIFT + S
 	brightnessctl playerctl         # media keys in keybinds.lua (wpctl comes with wireplumber)
+	wl-clip-persist                 # persistent clipboard; started in hypr/autostart.lua
 
 	firefox
 	git less
