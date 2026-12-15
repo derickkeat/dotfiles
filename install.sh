@@ -28,11 +28,19 @@ pkgs=(
 	git less
 	neovim ripgrep
 	tmux
+	ufw                         # firewall; configured below
 
 	# nvim-treesitter compiles parsers with the tree-sitter CLI, using base-devel's C compiler
 	tree-sitter-cli base-devel
 )
 sudo pacman -Syu --needed "${pkgs[@]}"
+
+# Bare-minimum desktop firewall: block unsolicited inbound traffic, allow all outbound
+# https://wiki.archlinux.org/title/Uncomplicated_Firewall
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw --force enable
+sudo systemctl enable --now ufw.service
 
 DOTFILES="$(cd -P "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
