@@ -21,6 +21,8 @@ pkgs=(
 	ghostty nautilus hyprlauncher   # programs.lua
 	hyprshutdown                    # SUPER + M
 	hyprshot                        # SUPER + S and SUPER + SHIFT + S
+	hypridle                        # idle daemon; started in hypr/autostart.lua
+	hyprlock                        # lock screen; SUPER + L and hypr/hypridle.conf
 	brightnessctl playerctl         # media keys in keybinds.lua (wpctl comes with wireplumber)
 	wl-clip-persist                 # persistent clipboard; started in hypr/autostart.lua
 
