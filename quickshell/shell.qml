@@ -23,6 +23,9 @@ Scope {
       required property var modelData
       readonly property var monitor: Hyprland.monitorFor(modelData)
       readonly property var toplevel: monitor?.focused ? Hyprland.activeToplevel : null
+      readonly property int edgeMargin: 16
+      readonly property int sectionSpacing: 16
+      readonly property int windowModeSpacing: 16
 
       function usageColor(percent) {
         if (percent >= 90) return Theme.critical
@@ -44,11 +47,12 @@ Scope {
 
       Workspaces {
         id: workspaces
+        spacing: 16
         anchors {
           left: parent.left
           top: parent.top
           bottom: parent.bottom
-          leftMargin: 8
+          leftMargin: bar.edgeMargin
         }
         screen: modelData // pass the screen of the bar
       }
@@ -58,7 +62,7 @@ Scope {
         anchors {
           left: workspaces.right
           verticalCenter: parent.verticalCenter
-          leftMargin: 4 // The last workspace already has 8px of right padding
+          leftMargin: bar.windowModeSpacing
         }
         color: Theme.accent
         text: {
@@ -73,8 +77,8 @@ Scope {
           left: windowMode.right
           right: clock.left
           verticalCenter: parent.verticalCenter
-          leftMargin: 12
-          rightMargin: 16
+          leftMargin: bar.windowModeSpacing
+          rightMargin: bar.sectionSpacing
         }
         color: Theme.subtext
         elide: Text.ElideRight
@@ -90,11 +94,12 @@ Scope {
 
       Tray {
         id: tray
+        spacing: 8
         anchors {
           right: usage.left
           top: parent.top
           bottom: parent.bottom
-          rightMargin: 12
+          rightMargin: bar.sectionSpacing
         }
       }
 
@@ -108,12 +113,12 @@ Scope {
         anchors {
           right: parent.right
           verticalCenter: parent.verticalCenter
-          rightMargin: 16 // matches Workspaces' 8px margin + 8px text padding
+          rightMargin: bar.edgeMargin
         }
-        spacing: 12
+        spacing: bar.sectionSpacing
 
         Row {
-          spacing: 4
+          spacing: 8
           Text { color: Theme.subtext; text: "CPU" }
           Text {
             width: Math.ceil(percentWidth.advanceWidth)
@@ -124,7 +129,7 @@ Scope {
         }
 
         Row {
-          spacing: 4
+          spacing: 8
           Text { color: Theme.subtext; text: "RAM" }
           Text {
             width: Math.ceil(percentWidth.advanceWidth)

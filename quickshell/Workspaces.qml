@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import Quickshell
 import Quickshell.Hyprland
 import QtQuick
@@ -6,6 +8,7 @@ import QtQuick
 Item {
   id: root
   required property ShellScreen screen
+  property alias spacing: numbers.spacing
 
   readonly property var monitor: Hyprland.monitorFor(screen)
 
@@ -26,14 +29,15 @@ Item {
         readonly property bool occupied: workspace?.toplevels.values.length > 0
 
         height: root.height
-        leftPadding: 8
-        rightPadding: 8
         verticalAlignment: Text.AlignVCenter
         color: occupied ? Theme.text : Theme.muted
         text: workspaceId % 10 // workspace 10 is labelled 0, like the SUPER + 0 key
 
         MouseArea {
           anchors.fill: parent
+          // Split the clickable space between adjacent numbers.
+          anchors.leftMargin: -root.spacing / 2
+          anchors.rightMargin: -root.spacing / 2
           cursorShape: Qt.PointingHandCursor
           onClicked: Hyprland.dispatch(`hl.dsp.focus({ workspace = ${parent.workspaceId} })`)
         }
@@ -49,7 +53,7 @@ Item {
       : null
 
     visible: target !== null
-    x: target ? target.x + target.leftPadding : 0
+    x: target?.x ?? 0
     y: (root.height + (target?.contentHeight ?? 0)) / 2
     width: target?.contentWidth ?? 0
     height: 2

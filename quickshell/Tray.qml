@@ -7,7 +7,6 @@ import QtQuick
 // bring its window back, right-click it for the app's menu
 Row {
   id: root
-  spacing: 8
 
   Repeater {
     model: SystemTray.items
