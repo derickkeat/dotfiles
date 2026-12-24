@@ -6,6 +6,15 @@ import Quickshell.Hyprland
 import QtQuick
 
 Scope {
+  Connections {
+    target: Hyprland
+    function onRawEvent(event) {
+      // The floating flag is only available in the last IPC snapshot.
+      if (event.name === "openwindow" || event.name === "changefloatingmode")
+        Hyprland.refreshToplevels()
+    }
+  }
+
   Variants {
     model: Quickshell.screens
 
@@ -13,6 +22,7 @@ Scope {
       id: bar
       required property var modelData
       readonly property var monitor: Hyprland.monitorFor(modelData)
+      readonly property var toplevel: monitor?.focused ? Hyprland.activeToplevel : null
 
       function usageColor(percent) {
         if (percent >= 90) return Theme.critical
@@ -44,8 +54,23 @@ Scope {
       }
 
       Text {
+        id: windowMode
         anchors {
           left: workspaces.right
+          verticalCenter: parent.verticalCenter
+          leftMargin: 4 // The last workspace already has 8px of right padding
+        }
+        color: Theme.accent
+        text: {
+          const floating = bar.toplevel?.lastIpcObject?.floating
+          if (floating === undefined) return ""
+          return floating ? "Windowed" : "Tiled"
+        }
+      }
+
+      Text {
+        anchors {
+          left: windowMode.right
           right: clock.left
           verticalCenter: parent.verticalCenter
           leftMargin: 12
@@ -53,7 +78,7 @@ Scope {
         }
         color: Theme.subtext
         elide: Text.ElideRight
-        text: bar.monitor?.focused ? (Hyprland.activeToplevel?.title ?? "") : ""
+        text: bar.toplevel?.title ?? ""
       }
 
       Text {
