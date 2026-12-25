@@ -67,6 +67,10 @@ link() {
 	echo "linked  $dest -> $src"
 }
 
+# Prefer dark mode via the desktop portal. GTK 3 also needs its own setting.
+gsettings set org.gnome.desktop.interface color-scheme prefer-dark
+link "$DOTFILES/gtk-3.0/settings.ini" "$HOME/.config/gtk-3.0/settings.ini"
+
 link "$DOTFILES/hypr" "$HOME/.config/hypr"
 link "$DOTFILES/nvim" "$HOME/.config/nvim"
 link "$DOTFILES/quickshell" "$HOME/.config/quickshell"
