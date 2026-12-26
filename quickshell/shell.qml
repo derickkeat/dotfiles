@@ -94,7 +94,7 @@ Scope {
 
       Tray {
         id: tray
-        spacing: 8
+        spacing: 16
         anchors {
           right: usage.left
           top: parent.top
