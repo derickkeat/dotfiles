@@ -44,6 +44,20 @@ sudo ufw default allow outgoing
 sudo ufw --force enable
 sudo systemctl enable --now ufw.service
 
+# Bootstrap yay using git and base-devel above: https://github.com/Jguer/yay#installation
+if ! command -v yay >/dev/null; then
+	yay_dir=$(mktemp -d)
+	# Go downloads read-only module directories into the build tree.
+	trap 'chmod -R u+w "$yay_dir" && rm -rf -- "$yay_dir"' EXIT
+	git clone https://aur.archlinux.org/yay.git "$yay_dir"
+	makepkg --dir "$yay_dir" -sri
+fi
+
+aur_pkgs=(
+	ttf-apple-emoji
+)
+yay -S --needed "${aur_pkgs[@]}"
+
 DOTFILES="$(cd -P "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # link <source> <target>: point <target> at <source>, backing up whatever is already there
