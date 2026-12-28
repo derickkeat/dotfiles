@@ -115,10 +115,10 @@ hl.config({
     },
 })
 
--- Disable the default wallpaper
 hl.config({
     misc = {
         disable_hyprland_logo   = true, -- If true disables the random hyprland logo / anime girl background. :(
+        focus_on_activate       = true, -- Switch to an app's workspace when it requests focus
     },
 })
 
