@@ -6,6 +6,8 @@ import QtQuick
 // The bar's colors, each one taken from the Catppuccin palette in Catppuccin.qml
 Singleton {
   readonly property color background: Catppuccin.base
+  readonly property color surface: Catppuccin.surface0
+  readonly property color border: Catppuccin.surface1
   readonly property color text: Catppuccin.text
   readonly property color subtext: Catppuccin.subtext0
   readonly property color muted: Catppuccin.overlay0

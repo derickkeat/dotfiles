@@ -1,5 +1,7 @@
 // Tray menus are Qt platform menus, which need a QApplication; read only at startup
 //@ pragma UseQApplication
+// xdgdesktopportal doesn't pass an icon theme to Qt, so point tray icon lookups at Adwaita
+//@ pragma IconTheme Adwaita
 
 import Quickshell
 import Quickshell.Hyprland
@@ -111,9 +113,9 @@ Scope {
       Row {
         id: usage
         anchors {
-          right: parent.right
+          right: audio.left
           verticalCenter: parent.verticalCenter
-          rightMargin: bar.edgeMargin
+          rightMargin: bar.sectionSpacing
         }
         spacing: bar.sectionSpacing
 
@@ -137,6 +139,16 @@ Scope {
             color: bar.usageColor(SystemUsage.ram)
             text: `${SystemUsage.ram}%`
           }
+        }
+      }
+
+      AudioControl {
+        id: audio
+        anchors {
+          right: parent.right
+          top: parent.top
+          bottom: parent.bottom
+          rightMargin: bar.edgeMargin
         }
       }
     }
